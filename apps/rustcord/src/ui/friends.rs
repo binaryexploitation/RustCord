@@ -1,7 +1,7 @@
 //! Home → Friends page (Online / All / Pending / Add Friend tabs, with the
 //! Active Now column) and Home → Message Requests.
 
-use super::{paint_avatar, paint_status_dot, paint_tag_chip, status_label};
+use super::{over, paint_avatar, paint_status_dot, paint_tag_chip, status_label};
 use crate::app::RustCord;
 use crate::features::FriendsTab;
 use crate::style::{bold, icon, icon_font, overlay, Theme};
@@ -22,13 +22,6 @@ fn strong(size: f32) -> FontId {
 
 fn shadow() -> Shadow {
     Shadow { offset: vec2(0.0, 8.0), blur: 24.0, spread: 0.0, color: Color32::from_black_alpha(140) }
-}
-
-/// `top` painted over an opaque `base` (for status-dot rings on hover).
-fn over(base: Color32, top: Color32) -> Color32 {
-    let k = 255 - top.a() as u16;
-    let mix = |b: u8, t: u8| (t as u16 + b as u16 * k / 255).min(255) as u8;
-    Color32::from_rgb(mix(base.r(), top.r()), mix(base.g(), top.g()), mix(base.b(), top.b()))
 }
 
 fn now_ms() -> u64 {
